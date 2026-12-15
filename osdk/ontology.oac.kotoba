@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-5610-usa-nra
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nrarestaurantindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-5610-usa-nra")
+  (:iri-base "https://itonami.cloud/ns/nra-restaurant-industry-rule-catalog#")
+
+  (class :nra-restaurant-industry-rule-catalog/IndustryRuleStatement
+    (:extends [:kotoba/Resource])
+    (:implements [:nra-restaurant-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nra-restaurant-industry-rule-catalog/entityId)
+    (:required [:nra-restaurant-industry-rule-catalog/entityId :nra-restaurant-industry-rule-catalog/ruleCode :nra-restaurant-industry-rule-catalog/title :nra-restaurant-industry-rule-catalog/fullText :nra-restaurant-industry-rule-catalog/effectiveDate :nra-restaurant-industry-rule-catalog/revisionCount :nra-restaurant-industry-rule-catalog/isEnforceable])
+    (:invariant "Every IndustryRuleStatement must be linked to exactly one active AssociationGovernanceBody.")
+    (:meaning "Establishes that only a recognized Association Governance Body may issue or amend industry rule statements."))
+
+  (class :nra-restaurant-industry-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:nra-restaurant-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nra-restaurant-industry-rule-catalog/entityId)
+    (:required [:nra-restaurant-industry-rule-catalog/entityId :nra-restaurant-industry-rule-catalog/obligationCode :nra-restaurant-industry-rule-catalog/description :nra-restaurant-industry-rule-catalog/severityLevel :nra-restaurant-industry-rule-catalog/complianceDeadline :nra-restaurant-industry-rule-catalog/isVerified])
+    (:invariant "Every ComplianceObligation must have at least one sourceRule link to an IndustryRuleStatement.")
+    (:meaning "Ensures that compliance obligations are always traceable to their source rule statements."))
+
+  (class :nra-restaurant-industry-rule-catalog/RestaurantOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:nra-restaurant-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nra-restaurant-industry-rule-catalog/entityId)
+    (:required [:nra-restaurant-industry-rule-catalog/entityId :nra-restaurant-industry-rule-catalog/operatorName :nra-restaurant-industry-rule-catalog/isicCode :nra-restaurant-industry-rule-catalog/jurisdiction :nra-restaurant-industry-rule-catalog/registrationDate :nra-restaurant-industry-rule-catalog/activeStatus])
+    (:invariant "Once isImmutable is true on an AuditLedgerEntry, no property may be altered.")
+    (:meaning "Guarantees that once an audit ledger entry is sealed, no further mutations are permitted."))
+
+  (class :nra-restaurant-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:nra-restaurant-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nra-restaurant-industry-rule-catalog/entityId)
+    (:required [:nra-restaurant-industry-rule-catalog/entityId :nra-restaurant-industry-rule-catalog/eventTimestamp :nra-restaurant-industry-rule-catalog/eventType :nra-restaurant-industry-rule-catalog/actorId :nra-restaurant-industry-rule-catalog/detailPayload :nra-restaurant-industry-rule-catalog/isImmutable])
+    (:invariant "At most one PolicyRevision per IndustryRuleStatement may have isSuperseded equal to false.")
+    (:meaning "Enforces that only the latest non-superseded PolicyRevision is authoritative for a given rule statement."))
+
+  (class :nra-restaurant-industry-rule-catalog/PolicyRevision
+    (:extends [:kotoba/Resource])
+    (:implements [:nra-restaurant-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nra-restaurant-industry-rule-catalog/entityId)
+    (:required [:nra-restaurant-industry-rule-catalog/entityId :nra-restaurant-industry-rule-catalog/revisionNumber :nra-restaurant-industry-rule-catalog/changeSummary :nra-restaurant-industry-rule-catalog/rationale :nra-restaurant-industry-rule-catalog/publishedDate :nra-restaurant-industry-rule-catalog/isSuperseded])
+    (:invariant "A RestaurantOperator's isicCode must match the ISIC code of any linked ComplianceObligation's source rule.")
+    (:meaning "Restricts compliance obligations to operators within the declared jurisdiction and ISIC code."))
+
+  (class :nra-restaurant-industry-rule-catalog/AssociationGovernanceBody
+    (:extends [:kotoba/Resource])
+    (:implements [:nra-restaurant-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nra-restaurant-industry-rule-catalog/entityId)
+    (:required [:nra-restaurant-industry-rule-catalog/entityId :nra-restaurant-industry-rule-catalog/bodyName :nra-restaurant-industry-rule-catalog/charterScope :nra-restaurant-industry-rule-catalog/memberCount :nra-restaurant-industry-rule-catalog/convenedDate :nra-restaurant-industry-rule-catalog/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A committee, board, or working group within the NRA responsible for issuing or overseeing rule statements."))
+
+  (relation :nra-restaurant-industry-rule-catalog/ruleStatementHasObligation
+    (:from :nra-restaurant-industry-rule-catalog/IndustryRuleStatement)
+    (:to :nra-restaurant-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :nra-restaurant-industry-rule-catalog/entityId))
+
+  (relation :nra-restaurant-industry-rule-catalog/obligationAppliesToOperator
+    (:from :nra-restaurant-industry-rule-catalog/ComplianceObligation)
+    (:to :nra-restaurant-industry-rule-catalog/RestaurantOperator)
+    (:foreign-key :nra-restaurant-industry-rule-catalog/entityId))
+
+  (relation :nra-restaurant-industry-rule-catalog/ruleStatementHasRevision
+    (:from :nra-restaurant-industry-rule-catalog/IndustryRuleStatement)
+    (:to :nra-restaurant-industry-rule-catalog/PolicyRevision)
+    (:foreign-key :nra-restaurant-industry-rule-catalog/entityId))
+
+  (relation :nra-restaurant-industry-rule-catalog/governanceBodyOverseesRule
+    (:from :nra-restaurant-industry-rule-catalog/AssociationGovernanceBody)
+    (:to :nra-restaurant-industry-rule-catalog/IndustryRuleStatement)
+    (:foreign-key :nra-restaurant-industry-rule-catalog/entityId))
+
+  (relation :nra-restaurant-industry-rule-catalog/auditEntryRecordsEvent
+    (:from :nra-restaurant-industry-rule-catalog/AuditLedgerEntry)
+    (:to :nra-restaurant-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :nra-restaurant-industry-rule-catalog/entityId))
+
+  (action :nra-restaurant-industry-rule-catalog/publish-rule-statement
+    (:target :nra-restaurant-industry-rule-catalog/IndustryRuleStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new industry rule statement under ISIC 5610 and creates an initial audit ledger entry."))
+
+  (action :nra-restaurant-industry-rule-catalog/revise-policy-statement
+    (:target :nra-restaurant-industry-rule-catalog/PolicyRevision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new revision of an existing rule statement, marking the prior revision as superseded."))
+
+  (action :nra-restaurant-industry-rule-catalog/verify-compliance-obligation
+    (:target :nra-restaurant-industry-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance obligation as verified for a specific restaurant operator and appends an audit entry."))
+
+  (action :nra-restaurant-industry-rule-catalog/register-restaurant-operator
+    (:target :nra-restaurant-industry-rule-catalog/RestaurantOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new restaurant or food service operator under ISIC 5610 and links it to applicable obligations."))
+
+  (action :nra-restaurant-industry-rule-catalog/seal-audit-ledger-entry
+    (:target :nra-restaurant-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals an audit ledger entry to make it immutable, preventing further modification."))
+
+)
