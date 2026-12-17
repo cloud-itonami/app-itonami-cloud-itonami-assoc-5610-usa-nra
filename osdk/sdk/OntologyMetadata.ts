@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/nra-restaurant-industry-rule-catalog-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/assoc-5610-usa-nra-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-56-v1';
 /**

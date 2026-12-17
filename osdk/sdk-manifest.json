@@ -1,42 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-56-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiAssoc5610UsaNr",
-  "ontologySha256": "4fa42395b33757a056fc44d81d17273e0cf0560b35058321e83b12b73b2dab72",
-  "ontologyMetadataSha256": "c7ded82293f35a869aef04543b1b61bd0f291f24d9fe4fb9e7a9a53d5d7ca2d0",
-  "sdkTreeSha256": "f378944c22b9fad8511ba9ddf651346877a9562dfb047006737b00b145044038",
-  "fileCount": 19,
+  "ontologySha256": "bf5433f1436d3be7d102967e520a1a0afe92ee704451210d46728251923e25bd",
+  "ontologyMetadataSha256": "6d950d470b01b4518e488b1fed8b712dc470829f845b05fae4f034ba877bd777",
+  "sdkTreeSha256": "0ab60b8dfd2717a660be4e1337cafe8c113f599457c0bd3d90f3296687912e7a",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "fe872dc68f04ff19066824400455e75050bb0800a4d8784df84535123ff5471e"
+      "sha256": "3d73aa3e07cb469bfe8ef19c392f3220745f9b2778c276e1e9f51e599b1f758e"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "1b05b96d6d7e6ab867a6ece93151a829936062051307ca2c0f55c8aca5359ed5"
+      "sha256": "154e0041e1243c62cf03dd0a07bc93b6a142eacc3b84a8f92cd6682c81ce9697"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "f515cb2376039023d3f69c4250759cb95771d4ed7ff0613948645120574b4d3e"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/publishRuleStatement.ts",
-      "sha256": "0ba39084d167be7fa53d09761b50df9be258cf930105d9aac16f383aa32de09d"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "0f7bf245b704f3ee82924d007b0288b8a653a1c65552a23c307052503cf596da"
     },
     {
-      "path": "sdk/ontology/actions/registerRestaurantOperator.ts",
-      "sha256": "9e086fbb904e725cfbeb470d237c0a142567ae52b54b2197201e37073f0a8bf1"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "8a79cefab41d70489befe3d2a172ffc0b28bae5aa6c0e84b95384a267d709fa8"
     },
     {
-      "path": "sdk/ontology/actions/revisePolicyStatement.ts",
-      "sha256": "0989692f958e14bf79d5185e5c74a8f82ac5b0f05fc5e7a256b68dc19fb1a1c5"
-    },
-    {
-      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
-      "sha256": "630b25e5cd67121fbe7c923f017894f364d9674b78f6111a79f930690e566244"
-    },
-    {
-      "path": "sdk/ontology/actions/verifyComplianceObligation.ts",
-      "sha256": "73736d1d0fb09258b0f1d6d247b371608918f8088c12be9d64c1a62716b6a92c"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "c55d5f96d25a3ff3f85ef96e7adff81ecf00a9750eabe7c3f9f673eceb3c13d6"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "2175e9d5729ba50d12b94e3813e96c15b13a3bcf2ec381a386623798f5fa4e6a"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "860e251fa0ed5eb842be20c49ac6fc488cb9f1c3ecde18a980e2ab61b179c40e"
+      "sha256": "0b5ce64187dd20b1ba25f268c3aedfc8554c6b0214e8ac8f22b47ff93f9ac945"
     },
     {
-      "path": "sdk/ontology/objects/AssociationGovernanceBody.ts",
-      "sha256": "bc10e5bc09f8947e89f9978afb30f217b0c695910bbc4f766401614da5199771"
+      "path": "sdk/ontology/objects/Assoc5610UsaNraConceptNode.ts",
+      "sha256": "e7664ca578c48a818dcc660ea937db6275056670a31d1ad16fb7f55c5e568df4"
     },
     {
-      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
-      "sha256": "b76c38a47ee910973094f592812a7dcc2f80c5c7e8484507709f2c85952bfae7"
+      "path": "sdk/ontology/objects/Assoc5610UsaNraCrosswalkEdge.ts",
+      "sha256": "8b40f5b597910cc60880590bf3c42b0b355b4183cb6550b996f50e994bc95797"
     },
     {
-      "path": "sdk/ontology/objects/ComplianceObligation.ts",
-      "sha256": "bdac84a803eb4d7829222587e62230776e8720b1f9c1046b7b84ca98c00e0cfc"
+      "path": "sdk/ontology/objects/Assoc5610UsaNraReceipt.ts",
+      "sha256": "77d9c905c3c2604dbc6c5303ca7ba735cc50337652dffcf26aa1afcc786d9644"
     },
     {
-      "path": "sdk/ontology/objects/IndustryRuleStatement.ts",
-      "sha256": "1ce91708edfadd3a4a573d82981cd898cfd0a858854d4c58b52cdaebf5db5a90"
+      "path": "sdk/ontology/objects/Assoc5610UsaNraSchemeEntry.ts",
+      "sha256": "1bd8dce02a1db0ec8b55664a1492449746c6f94f35f166679107546c78d2597b"
     },
     {
-      "path": "sdk/ontology/objects/PolicyRevision.ts",
-      "sha256": "1ea21f31a75a9aed471a1bd41ad472db9a56d3e1d15d78fd9261765f3a0c7158"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "28e40d5f61325fd0dc8e19ed969d7f5411bc26b7dfa7c7ee948019d1e79abf34"
     },
     {
-      "path": "sdk/ontology/objects/RestaurantOperator.ts",
-      "sha256": "80559d86bdd4015585421ca9406f85f13d191f0f199f6e15ca38de8b99684e69"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "45ed09fe6081cf640c359529bc6700d0887ca308a56278980dcc68b2943476b4"
     },
     {
       "path": "sdk/ontology/queries.ts",
